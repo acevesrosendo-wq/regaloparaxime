@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>¡Felices 20, Rossell! — Un Regalo para Siempre 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- VARIABLES DE COLOR Y BASE --- */
+        :root{
+            --pink-1: #ffd6ea; /* Rosa muy claro */
+            --pink-2: #ff9ccf; /* Rosa medio */
+            --accent: #ff66b3; /* Rosa de acento/botón */
+            --gold: #f7d794;   /* Dorado para los brillos */
+            --soft: #fff8fb;   /* Blanco roto suave */
+            --text-color: #5b1b3b; /* Color de texto suave y legible */
+        }
+        *{box-sizing:border-box}
+        html,body{height:100%}
+        
+        body{
+            margin:0; 
+            font-family: 'Nunito', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            background: linear-gradient(160deg,var(--pink-1),var(--pink-2));
+            color:var(--text-color);
+            display:flex; 
+            align-items:center; 
+            justify-content:center; 
+            padding:30px;
+        }
+
+        .card{
+            width:100%; 
+            max-width:960px; 
+            background:linear-gradient(180deg, rgba(255,255,255,0.9), rgba(255,255,255,0.7)); 
+            border-radius:24px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12); 
+            overflow:hidden; 
+            position:relative;
+            padding:28px; 
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        /* --- EFECTO DE BRILLO EN CAPA SUPERIOR --- (DEL CÓDIGO 2) */
+        .glitter{
+            pointer-events:none; 
+            position:absolute; 
+            inset:0; 
+            mix-blend-mode:screen;
+            overflow:hidden;
+        }
+        .glitter i{
+            position:absolute; 
+            width:6px; height:6px; 
+            background:linear-gradient(45deg,var(--gold),#fff); 
+            border-radius:50%; 
+            opacity:0.9; 
+            transform:translate(-50%,-50%);
+            filter:drop-shadow(0 0 6px rgba(255,240,200,0.7));
+            animation:twinkle linear infinite;
+        }
+        @keyframes twinkle{
+            0%{opacity:0; transform:translate(-50%,-50%) scale(0.5)}
+            50%{opacity:1; transform:translate(-50%,-50%) scale(1.3)}
+            100%{opacity:0; transform:translate(-50%,-50%) scale(0.8)}
+        }
+
+        /* --- ENCABEZADO Y GATITO --- */
+        header{
+            display:flex; 
+            gap:18px; 
+            align-items:center
+        }
+        .kitty{
+            width:120px; height:120px; flex:0 0 120px; 
+            display:flex; align-items:center; justify-content:center;
+            background:radial-gradient(circle at 30% 20%, #fff6, #fff0); 
+            border-radius:22px;
+        }
+        h1{
+            font-family:'Pacifico',cursive; 
+            font-size:36px; 
+            margin:0;
+            color:var(--accent); 
+            text-shadow: 1px 1px 0 #fff;
+        }
+        .subtitle{
+            font-weight:700; 
+            color:#b22a65; 
+            margin-top:6px
+        }
+        /* ESTILO PARA EL MENSAJE DE EMPODERAMIENTO (DEL CÓDIGO 1) */
+        .empowerment-text {
+            font-style: italic;
+            font-weight: bold;
+            color: #b22a65; /* Un rosa fuerte */
+            font-size: 1.2em;
+            text-transform: uppercase;
+            text-shadow: 1px 1px 0px rgba(255,255,255,0.5);
+            margin: 10px 0;
+            border-bottom: 2px dashed var(--pink-2);
+            padding-bottom: 10px;
+        }
+
+        /* --- CONTENIDO PRINCIPAL --- */
+        .content{
+            display:grid; 
+            grid-template-columns:1fr 360px; 
+            gap:20px; 
+            margin-top:18px
+        }
+        .section-box{ /* Usamos un solo estilo para todas las secciones */
+            padding:18px; 
+            background:linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.4)); 
+            border-radius:14px;
+            box-shadow: inset 0 1px 0 rgba(255,255,255,0.5), 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 15px;
+        }
+        .message{
+            font-size:18px; 
+            line-height:1.55
+        }
+        .big-number{
+            font-family:'Pacifico',cursive; 
+            font-size:64px; 
+            color:var(--accent); 
+            text-align:center; 
+            margin:12px 0
+        }
+
+        /* lista de razones bonitas */
+        ul.notes{
+            list-style:none; padding:0; margin:12px 0 0 0; 
+            display:grid; 
+            gap:8px
+        }
+        ul.notes li{
+            background:linear-gradient(90deg, #fff, rgba(255,255,255,0.85)); 
+            padding:10px 12px; 
+            border-radius:10px; 
+            box-shadow:0 5px 12px rgba(0,0,0,0.06); 
+            text-align:left;
+        }
+        ul.notes li strong{color:#b22a65;}
+
+       .photo-container{
+            width:100%; 
+            /* Altura para fotos verticales. Ajusta este valor si la foto es muy alta o muy ancha */
+            height: 400px; /* Un poco más de altura para fotos verticales */
+            border-radius:12px; 
+            overflow: hidden;
+            border: 3px solid var(--accent); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            display: flex; /* Usamos flexbox para centrar la imagen */
+            align-items: center; /* Centra verticalmente */
+            justify-content: center; /* Centra horizontalmente */
+            background-color: var(--soft); /* Color de fondo si la imagen no cubre todo */
+        }
+        .fixed-photo {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto; /* Permite que la imagen tome su ancho natural si es más pequeña */
+            height: auto; /* Permite que la imagen tome su altura natural si es más pequeña */
+            object-fit: contain; /* Ajusta la imagen completa sin recortarla */
+            display: block;
+        }
+        
+        .actions{
+            display:flex; 
+            gap:8px; 
+            margin-top:12px
+        }
+        .btn{
+            flex:1; 
+            padding:10px 12px; 
+            border-radius:10px; 
+            border:0; 
+            cursor:pointer; 
+            font-weight:700;
+            transition: transform 0.2s;
+        }
+        .btn:hover{transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.1);}
+        .btn-pink{
+            background:var(--accent); 
+            color:white
+        }
+        .btn-soft{
+            background:transparent; 
+            border:2px dashed #ffc0dd; 
+            color:#b23a6a
+        }
+
+        footer{
+            margin-top:16px; 
+            text-align:center; 
+            font-size:14px; 
+            color:#8b3a5a
+        }
+
+        /* --- EFECTOS ESPECIALES --- */
+        @media (max-width:880px){
+            .content{grid-template-columns:1fr}
+            .right-column{order:-1}
+            header{gap:12px}
+            .kitty{width:96px;height:96px}
+        }
+
+        .heart{position:fixed; left:50%; top:100%; transform:translateX(-50%); pointer-events:none}
+        .heart svg{width:48px; height:48px; animation:floatUp 5s linear infinite}
+        @keyframes floatUp{0%{transform:translateY(0) rotate(-10deg); opacity:1}100%{transform:translateY(-500px) rotate(30deg); opacity:0}}
+
+        .highlight{display:inline-block; position:relative}
+        .highlight::after{content:''; position:absolute; right:-6px; top:0; width:8px; height:8px; border-radius:50%; background:linear-gradient(45deg,#fff,#ffd5f0); box-shadow:0 0 10px rgba(255,220,240,0.8); animation:pop 1.8s infinite}
+        @keyframes pop{0%{transform:scale(0.6); opacity:0.8}50%{transform:scale(1.3); opacity:1}100%{transform:scale(0.6); opacity:0.6}}
+    </style>
+</head>
+<body>
+    <div class="card" id="page">
+        <div class="glitter" id="glitter"></div>
+        
+        <header>
+            <div class="kitty" aria-hidden>
+                <svg width="84" height="84" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+                    <circle cx="100" cy="110" r="58" fill="#fff" stroke="#fce7f2" stroke-width="6" />
+                    <ellipse cx="70" cy="80" rx="18" ry="22" fill="#fff"/>
+                    <ellipse cx="130" cy="80" rx="18" ry="22" fill="#fff"/>
+                    <circle cx="85" cy="115" r="6" fill="#2b1a2a" />
+                    <circle cx="115" cy="115" r="6" fill="#2b1a2a" />
+                    <path d="M92 140 Q100 150 108 140" stroke="#2b1a2a" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <g transform="translate(55,50)">
+                        <circle cx="82" cy="30" r="16" fill="#ff7ab8" />
+                        <circle cx="86" cy="26" r="6" fill="#fff" opacity="0.6"/>
+                    </g>
+                </svg>
+            </div>
+            <div>
+                <h1>Para la personita más alegre que he conocido</h1>
+                <div class="subtitle">¡Feliz 20 años! — ¡Que comience la aventura! ✨</div>
+            </div>
+        </header>
+
+        <div class="content">
+            <div class="main-content">
+                <div class="section-box" style="border-left: 8px solid var(--accent);">
+                    <div class="big-number">20 🎉</div>
+                    <p class="message">Mira nada más, ¡llegaste a los 20! Hoy no solo celebras tu cumpleaños, sino el increíble ser humano en el que te has convertido. Gracias por llenar mis días de tanta alegría, risas y momentos dulces.</p>
+                </div>
+
+                <div class="section-box">
+                    <h2>Eres Capaz de Absolutamente TODO</h2>
+                    <p class="empowerment-text">
+                        ¡Nunca dejes de brillar! <br>
+                        Yo sé que tienes la fuerza, la inteligencia y sé que seras capaz para alcanzar cualquier sueño. <br>
+                        ¡No dejes que te duela la rodilla, y que te de hambre, puedes volar con muchos globos y los globos son tus cualidades!
+                    </p>
+                    <p>Siempre estaré aquí para aplaudir cada uno de tus logros y recoger los pedacitos de confeti después de cada victoria. ¡Te amo!</p>
+                </div>
+
+                <div class="section-box" style="background-color: var(--soft); border: 2px dashed var(--pink-2);">
+                    <h3>⭐ Este es un proyecto con amor y recuerdos ⭐</h3>
+                    <p>Esta página web es un regalo para algo muy largo, un cofre digital que llenaremos juntos con el tiempo. Próximamente tendrá:</p>
+                    <ul class="notes" aria-label="Contenido futuro de la página">
+                        <li><strong>Galerías de fotos:</strong> De tus momentos favoritos.</li>
+                        <li><strong>Cartas sorpresa:</strong> Mensajes especiales para tus momentos malos.</li>
+                        <li><strong>Tus logros:</strong> Una lista de todas tus metas y sueños cumplidos.</li>
+                    </ul>
+                    <p style="margin-top:14px; font-size:16px">Es un recordatorio de que cada dia puedes logar y crecer cada día. ¡Feliz Cumpleaños!</p>
+                </div>
+            </div>
+
+            <aside class="right-column">
+                <div class="photo-container">
+                    <img src="Imagenes/Img1.jpg" alt="Una foto hermosa para mi amor" class="fixed-photo">
+                </div>
+
+                <div class="actions">
+                    <button class="btn btn-pink" id="playWishes">Ver mensajes secretos</button>
+                    <button class="btn btn-soft" id="downloadHTML">Guardar este Regalo</button>
+                </div>
+
+                <div style="margin-top:10px; font-size:14px; color:#7a3555">Dato: No olvides que siempre eres hermosa, todos los dias, aunque no te haya visto, yo lo creo.</div>
+            </aside>
+        </div>
+
+        <footer>Con todo mi corazón — espero te guste 💖</footer>
+    </div>
+
+    <script>
+        // 1. Generar los puntos de brillo animados (glitter)
+        const glitter = document.getElementById('glitter');
+        const count = 35; // Más brillos para más magia
+        for(let i=0;i<count;i++){
+            const el = document.createElement('i');
+            const x = Math.random()*100; const y = Math.random()*100;
+            el.style.left = x + '%'; el.style.top = y + '%';
+            el.style.animationDuration = (2 + Math.random()*3) + 's';
+            el.style.animationDelay = (Math.random()*2) + 's';
+            el.style.transform = 'translate(-50%,-50%) scale(' + (0.6 + Math.random()*1.4) + ')';
+            glitter.appendChild(el);
+        }
+
+        // 2. Mensajes sorpresa (Pop-ups al hacer clic)
+        const wishes = [
+            'Me da mucho gusto hasta donde has llegado tu sola, te admiro mucho',
+            'Tus 20´s solo son un número, yo sé que eso nunca te va a detener',
+            'Espero que los deseos de tu corazón se cumplan, y espero estar en uno para apoyarte',
+            'Yo sé que estas en los buenos momentos y los nalos, sigue así, no dejes de perder esa escencia'
+        ];
+        document.getElementById('playWishes').addEventListener('click', ()=>{
+            let idx = 0;
+            const box = document.createElement('div');
+            box.style.position='fixed'; box.style.inset='0'; box.style.display='flex'; box.style.alignItems='center'; box.style.justifyContent='center';
+            box.style.background='rgba(0,0,0,0.35)'; box.style.zIndex=9999;
+            const card = document.createElement('div');
+            card.style.padding='28px'; card.style.borderRadius='16px'; card.style.background='linear-gradient(180deg,#fff,#fffbff)';
+            card.style.textAlign='center'; card.style.maxWidth='720px'; card.style.boxShadow='0 10px 40px rgba(0,0,0,0.25)';
+            const txt = document.createElement('div'); txt.style.fontSize='20px'; txt.style.color='#6a1b3f'; txt.innerText = wishes[idx];
+            const btn = document.createElement('button'); btn.innerText='Siguiente mensaje ❤️'; btn.style.marginTop='18px'; btn.style.padding='12px 18px'; btn.style.borderRadius='12px'; btn.style.border='0'; btn.style.cursor='pointer'; btn.style.background='#ff6ea8'; btn.style.color='#fff'; btn.style.fontWeight='700';
+            btn.onclick = ()=>{
+                idx++; 
+                if(idx>=wishes.length){ 
+                    document.body.removeChild(box); 
+                    alert('¡Eran todos los mensajes por hoy! Pero siempre te estoy pensando.');
+                    return; 
+                }
+                txt.innerText = wishes[idx];
+            };
+            card.appendChild(txt); card.appendChild(btn); box.appendChild(card); document.body.appendChild(box);
+        });
+
+        // 3. Función para descargar el archivo HTML
+        document.getElementById('downloadHTML').addEventListener('click', ()=>{
+            const blob = new Blob([document.documentElement.outerHTML], {type:'text/html'});
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = 'regalo_para_mi_amor.html'; a.click(); URL.revokeObjectURL(url);
+        });
+
+        // 4. Corazón flotante (solo para efecto visual)
+        const heart = document.createElement('div'); heart.className='heart';
+        heart.innerHTML = '<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 21s-8-5.4-8-10.2C4 6.6 7.2 4 10 4c1.6 0 2.6 1 3 1s1.4-1 3-1c2.8 0 6 2.6 6 6.8C20 15.6 12 21 12 21z" fill="#ff7ab8"/></svg>';
+        document.body.appendChild(heart);
+
+        // 5. Permite a la usuaria agregar su propia foto al hacer clic
+        document.getElementById('photoBox').addEventListener('click', ()=>{
+            const url = prompt('Pega aquí la URL de la foto que quieres usar (o deja en blanco para quitar):');
+            if(url){ 
+                document.getElementById('photoBox').style.backgroundImage = `url("${url}")`; 
+                document.getElementById('photoBox').style.backgroundSize='cover'; 
+                document.getElementById('photoBox').style.backgroundPosition='center'; 
+                document.getElementById('photoBox').style.color='transparent';
+                document.getElementById('photoBox').innerText=''; 
+                document.getElementById('photoBox').style.border = 'none'; // Quita el borde punteado una vez que hay foto
+            }
+            else { 
+                document.getElementById('photoBox').style.backgroundImage=''; 
+                document.getElementById('photoBox').style.color='#b22a65';
+                document.getElementById('photoBox').innerText='Haz clic para poner tu foto aquí'; 
+                document.getElementById('photoBox').style.border = '3px dashed #ffc0dd';
+            }
+        });
+    </script>
+</body>
+</html>
